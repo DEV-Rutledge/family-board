@@ -11,3 +11,8 @@ coverage/
 *.key
 .DS_Store
 Thumbs.db
+
+data/
+*.db
+*.db-*
+e2e/out/

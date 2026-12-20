@@ -1,11 +1,26 @@
 {
   "name": "family-board",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "A family to-do board and wall calendar you run at home, with chores, points, and a safe way for your AI assistant to add and finish tasks.",
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "test": "node --test \"tests/*.test.mjs\""
+    "start": "node --disable-warning=ExperimentalWarning server.mjs",
+    "home": "node --disable-warning=ExperimentalWarning server.mjs --lan",
+    "demo": "node --disable-warning=ExperimentalWarning server.mjs --demo",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "e2e": "node e2e/run.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  },
+  "engines": {
+    "node": ">=22.13"
   }
 }
