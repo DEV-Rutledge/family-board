@@ -36,7 +36,7 @@ jobs:
         if: env.ASSET != 'none'
         run: |
           cd "$DIST"
-          zip -X -r "$GITHUB_WORKSPACE/$ASSET" . -x '.git/*' 'node_modules/*' '.github/*' '.factory/*' 'tests/*' '*.zip' '*__pycache__*' '*.pyc' '.pytest_cache/*'
+          zip -X -r "$GITHUB_WORKSPACE/$ASSET" . -x '.git/*' 'node_modules/*' '.github/*' '.factory/*' 'tests/*' 'e2e/*' 'data/*' '*.zip' '*__pycache__*' '*.pyc' '.pytest_cache/*'
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}

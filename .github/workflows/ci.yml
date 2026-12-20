@@ -20,4 +20,8 @@ jobs:
       - run: npm run lint --if-present
       - run: npm run typecheck --if-present
       - run: npm test
+      - name: Browser test
+        run: |
+          npx playwright install --with-deps chromium
+          npm run e2e
       - run: npm run build --if-present
