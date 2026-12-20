@@ -1,0 +1,14 @@
+{
+  "name": "Family Board",
+  "type": "app",
+  "pitch": "A family to-do board and wall calendar you run at home, with chores, points, and a safe way for your AI assistant to add and finish tasks.",
+  "screenshot": "docs/images/screenshot.png",
+  "download": "family-board.zip",
+  "tags": [
+    "family",
+    "chores",
+    "calendar",
+    "mcp",
+    "self-hosted"
+  ]
+}

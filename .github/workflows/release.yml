@@ -1,0 +1,46 @@
+name: release
+# Push a tag like v0.1.0 (it must match package.json "version") to publish a GitHub Release.
+# If rutledge.json has a "download" name, the DIST folder is zipped under that name and attached.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+env:
+  DIST: '.'
+  ASSET: 'family-board.zip'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install
+        run: if [ -f package-lock.json ]; then npm ci; fi
+      - run: npm test
+      - run: npm run build --if-present
+      - name: Tag must match package.json version
+        run: |
+          V=$(node -p "require('./package.json').version")
+          if [ "refs/tags/v$V" != "$GITHUB_REF" ]; then echo "Tag $GITHUB_REF does not match package.json version v$V"; exit 1; fi
+      - name: Download name must match rutledge.json
+        run: |
+          M=$(node -p "require('./rutledge.json').download ?? 'none'")
+          if [ "$M" != "$ASSET" ]; then echo "rutledge.json download ($M) != workflow ASSET ($ASSET)"; exit 1; fi
+      - name: Package
+        if: env.ASSET != 'none'
+        run: |
+          cd "$DIST"
+          zip -X -r "$GITHUB_WORKSPACE/$ASSET" . -x '.git/*' 'node_modules/*' '.github/*' '.factory/*' 'tests/*' '*.zip' '*__pycache__*' '*.pyc' '.pytest_cache/*'
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [ "$ASSET" != "none" ]; then FILES="$ASSET"; else FILES=""; fi
+          gh release create "$TAG" $FILES --title "${{ github.event.repository.name }} $TAG" --generate-notes
